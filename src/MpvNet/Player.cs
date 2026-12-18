@@ -112,6 +112,11 @@ public class MainPlayer : MpvClient
         SetPropertyString("screenshot-directory", "~~desktop/");
         SetPropertyString("osd-playing-msg", "${media-title}");
         SetPropertyString("osc", "yes");
+
+        // shrink the OSC bar by 25% unless the user configured the size in osc.conf
+        if (!System.IO.File.Exists(System.IO.Path.Combine(ConfigFolder, "script-opts", "osc.conf")))
+            SetPropertyString("script-opts", "osc-scalewindowed=0.75,osc-scalefullscreen=0.75");
+
         SetPropertyString("config-dir", ConfigFolder);
         SetPropertyString("config", "yes");
         
