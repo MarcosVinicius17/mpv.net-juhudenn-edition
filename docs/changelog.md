@@ -1,5 +1,8 @@
 
 - The Japanese translation was updated. Thanks to the translators!
+- Clicking the title above the seek bar no longer shows the track info. It can be
+  restored in mpv.conf with:  
+  `script-opts-append=osc-title_mbtn_left_command=script-binding stats/display-page-5`
 
 # v7.1.2.0 (2026-01-09)
 
