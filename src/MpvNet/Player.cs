@@ -149,6 +149,8 @@ public class MainPlayer : MpvClient
         if (Handle == IntPtr.Zero)
             throw new Exception("mpv_create_client error");
 
+        DisableOscTitleClick();
+
         mpv_request_log_messages(Handle, "info");
 
         if (formHandle != IntPtr.Zero)
@@ -188,6 +190,22 @@ public class MainPlayer : MpvClient
         });
 
         Initialized?.Invoke();
+    }
+
+    // Clicking the title above the seek bar shows the track info page of stats.lua by default.
+    // Disable that unless the user configured the click in osc.conf or script-opts.
+    void DisableOscTitleClick()
+    {
+        const string option = "title_mbtn_left_command";
+        string oscConf = System.IO.Path.Combine(ConfigFolder, "script-opts", "osc.conf");
+
+        if (GetPropertyString("script-opts").Contains("osc-" + option) ||
+            File.Exists(oscConf) && File.ReadAllText(oscConf).Contains(option))
+        {
+            return;
+        }
+
+        CommandV("change-list", "script-opts", "append", "osc-" + option + "=");
     }
 
     public void Destroy()
